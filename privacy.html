@@ -27,50 +27,60 @@
     <h1>Privacy Policy of Fridge Butler</h1>
     
     <div class="metadata">
-        <strong>Effective Date:</strong> June 02, 2026<br>
+        <strong>Effective Date:</strong> December 14, 2026<br>
         <strong>Owner and Data Controller:</strong> Matej Bumbera (IČO: 23676825)<br>
         <strong>Registered Address:</strong> Děčínská 552/1, 180 00, Praha 8 - Střížkov, Czechia<br>
         <strong>Contact Email:</strong> support@fridgebutler.app | <strong>Phone:</strong> +420 736 447 699
     </div>
 
-    <p>Welcome to the Privacy Policy for Fridge Butler ("the App"). We operate a personal and household kitchen management application designed to track food inventory, minimize waste, and streamline shopping. This document explains what data we collect, how it is processed, and your rights under global privacy laws, including the GDPR (EU/UK), US State Laws (CCPA), and the Australian Privacy Act 1988.</p>
+    <p>Welcome to the Privacy Policy for Fridge Butler ("the App"). We operate a personal and household kitchen management application designed to track food inventory, minimize waste, plan meals, manage recipes, and streamline shopping. This document explains what data we collect, how it is processed, and your rights under global privacy laws, including the GDPR (EU/UK), US State Laws (CCPA/CPRA), and the Australian Privacy Act 1988.</p>
 
     <div class="alert-box">
-        <strong>Privacy-First Architecture Notice:</strong> Fridge Butler features a decentralized dual-mode data system. The free baseline version operates completely locally on your device without transmitting kitchen data to external servers. Cloud processing is strictly activated upon opting into our premium synchronization subscription service.
+        <strong>Privacy-First Architecture Notice:</strong> Fridge Butler works offline-first in Guest Mode without requiring an account or uploading your kitchen inventory. Cloud synchronization is activated only when you sign in and subscribe to a Premium plan. Optional AI recipe features are strictly user-initiated and run only after you explicitly trigger and consent to them.
     </div>
 
     <h2>1. Definitions</h2>
     <ul>
         <li><strong>Personal Data:</strong> Any information that directly, indirectly, or in connection with other information allows for the identification of a natural person.</li>
         <li><strong>Data Controller:</strong> The natural person (Matej Bumbera) who determines the purposes and means of the processing of Personal Data.</li>
-        <li><strong>Usage Data:</strong> Information collected automatically through the service infrastructure (e.g., anonymous crash logs, system interactions).</li>
+        <li><strong>Usage Data:</strong> Limited operational and diagnostic information collected automatically through the service or app-store infrastructure (such as anonymous crash logs, server error logs, API rate-limit counters, and monthly AI usage counts).</li>
     </ul>
 
     <h2>2. Information We Collect and Visibility</h2>
-    <p>The type of data collected is dependent on your elected utility tier within the App. We do not sell your personal information or utilize targeted advertising networks.</p>
+    <p>The type of data collected depends on how you use the App. We do not sell your personal information, do not use third-party advertising networks, and do not track you across other apps or websites.</p>
 
-    <h3>A. Free Tier (Local Mode)</h3>
+    <h3>A. Guest Mode (Local-Only Use)</h3>
     <ul>
-        <li><strong>Zero Server Collection:</strong> If you use the App locally, all food lists, item entries, quantities, and expiration dates are stored exclusively on your device's internal storage. </li>
-        <li><strong>No Account Required:</strong> Registration can be entirely bypassed. We do not look at or upload your camera feed during barcode scanning; image interpretation happens entirely on-device. If you delete the App, your local data is instantly erased.</li>
+        <li><strong>On-Device Storage:</strong> If you use the App without signing in, your food inventory, shopping lists, recipes, meal plans, and preferences are stored exclusively on your device.</li>
+        <li><strong>On-Device Scanning:</strong> Barcode scanning and receipt text recognition run on-device. When you scan a barcode, only the barcode number is sent to Open Food Facts to retrieve public product metadata. If you delete the App without exporting your data, local data is erased.</li>
     </ul>
 
-    <h3>B. Premium Tier (Cloud Mode / Synchronized Household)</h3>
+    <h3>B. Signed-In Accounts (Free &amp; Premium)</h3>
     <ul>
-        <li><strong>Account Data (Mandatory for Cloud Sync):</strong> When creating a synchronized kitchen license, we securely collect your email address and authentication credentials.</li>
-        <li><strong>Household Inventory States:</strong> To synchronize your kitchen across multiple devices, product titles, custom household tags, item quantities, and expiration date estimates are encrypted and transmitted to our cloud servers. This data is private and visible only to devices authenticated onto your shared household user account.</li>
-        <li><strong>Subscription and Receipts:</strong> Financial transactions are processed securely through App Distributors (Google Play / Apple App Store) alongside RevenueCat. We maintain an entitlement record verifying premium eligibility but never see or store your physical credit card records.</li>
+        <li><strong>Account Data:</strong> When you create an account, we collect your email address and authentication credentials (managed securely via Supabase Auth).</li>
+        <li><strong>Household &amp; Kitchen Data (Premium Cloud Sync):</strong> If you subscribe to a Premium plan, your households, inventory items, shopping lists, custom ingredients, kitchen basics, recipes, and meal plans are encrypted in transit and synchronized to our European cloud database so your devices stay in sync. This data is private to your account.</li>
+        <li><strong>Subscription and Receipts:</strong> In-app purchases are processed by Google Play or the Apple App Store and validated through RevenueCat. We store only your subscription tier and entitlement status; we never see or store your payment card details.</li>
+        <li><strong>AI Usage &amp; Rate-Limit Logs:</strong> To enforce monthly AI allowances and prevent abuse, we store minimal usage metadata (timestamps, feature type, and quota counts) linked to your account.</li>
+    </ul>
+
+    <h3>C. Optional AI Recipe Import &amp; Meal Generation</h3>
+    <p>When you explicitly choose to use an AI-powered feature, the App asks for your consent and sends only the specific content needed to fulfill your request to the relevant sub-processors listed in Section 4:</p>
+    <ul>
+        <li><strong>Text &amp; Photo Import:</strong> The recipe text you paste or the photo/screenshot you select is sent to our AI provider to extract a structured recipe. Fridge Butler does not store your uploaded photos or raw pasted text on our servers after extraction.</li>
+        <li><strong>Public Social Video Import:</strong> The public post URL you submit is processed to retrieve the post's public caption and, where needed, transcribe its speech and extract the recipe.</li>
+        <li><strong>AI Meal Ideas:</strong> The ingredient names currently in your kitchen (and any dietary preferences you set) are sent to our AI provider to suggest meals.</li>
+        <li><strong>No Model Training:</strong> Under our commercial API agreements, data sent to our AI and transcription providers is <strong>not</strong> used to train AI models. Sub-processors may briefly retain transient operational or safety logs (typically 7–30 days) solely for abuse prevention, reliability, and legal compliance before automatic deletion.</li>
     </ul>
 
     <h2>3. Legal Basis for Processing (EU/UK GDPR)</h2>
     <ul>
-        <li><strong>Contract Performance (Art. 6.1.b):</strong> Necessary to provide household synchronization features, process user-initiated lookups, and validate active premium statuses.</li>
-        <li><strong>Legitimate Interest (Art. 6.1.f):</strong> Maintaining backend application performance, executing routine server diagnostics, and monitoring system stability.</li>
-        <li><strong>Consent (Art. 6.1.a):</strong> Handled when opting into user profile changes, cloud sign-ups, or standard communication channels. You possess the right to retract consent at any point.</li>
+        <li><strong>Contract Performance (Art. 6.1.b):</strong> Necessary to manage your account, synchronize Premium household data, validate active subscriptions, and deliver user-initiated recipe lookups.</li>
+        <li><strong>Consent (Art. 6.1.a):</strong> Used when you explicitly opt into sending text, photos, social URLs, or ingredient lists to third-party AI/scraping services, or enable optional notifications. You may withdraw consent at any time simply by not using those optional features or adjusting device permissions.</li>
+        <li><strong>Legitimate Interest (Art. 6.1.f):</strong> Protecting the service against abuse, enforcing API rate limits and fair-use quotas, and maintaining system security and stability.</li>
     </ul>
 
-    <h2>4. Data Storage, Security & International Transfers</h2>
-    <p>We deploy robust security measures and strict access controls to eliminate vectors for unauthorized data destruction, modification, or exposure.</p>
+    <h2>4. Data Storage, Sub-Processors &amp; International Transfers</h2>
+    <p>We use strict access controls, Row Level Security (RLS), and TLS encryption in transit to protect your data. The following third-party services process data on our behalf:</p>
     
     <table>
         <thead>
@@ -78,42 +88,48 @@
                 <th>Service</th>
                 <th>Provider HQ</th>
                 <th>Purpose</th>
-                <th>Data Residency Location</th>
+                <th>Processing / Residency</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td><strong>Supabase</strong></td><td>USA</td><td>Cloud Database & Authentication</td><td>European Union (EU)</td></tr>
-            <tr><td><strong>Resend</strong></td><td>USA</td><td>Transactional Account Emails</td><td>European Union (EU)</td></tr>
-            <tr><td><strong>RevenueCat</strong></td><td>USA</td><td>Subscription Validation</td><td>USA / Global</td></tr>
+            <tr><td><strong>Supabase</strong></td><td>USA</td><td>Authentication, Cloud Database &amp; Edge Functions</td><td>European Union (EU)</td></tr>
+            <tr><td><strong>Resend</strong></td><td>USA</td><td>Transactional Account Emails (verification, password reset)</td><td>European Union (EU)</td></tr>
+            <tr><td><strong>RevenueCat</strong></td><td>USA</td><td>Subscription Entitlement Validation</td><td>USA / Global</td></tr>
+            <tr><td><strong>Anthropic</strong></td><td>USA</td><td>AI Recipe Extraction &amp; Meal Idea Generation (user-initiated)</td><td>USA / Global</td></tr>
+            <tr><td><strong>Apify</strong></td><td>Czechia (EU)</td><td>Public Instagram/TikTok Post Metadata Extraction (user-initiated)</td><td>EU / USA</td></tr>
+            <tr><td><strong>Groq</strong></td><td>USA</td><td>Speech-to-Text Transcription for Video Imports (user-initiated)</td><td>USA</td></tr>
+            <tr><td><strong>TheMealDB</strong></td><td>UK</td><td>Discover Recipe Catalog Lookups (Premium)</td><td>EU / UK / Global</td></tr>
+            <tr><td><strong>Open Food Facts</strong></td><td>France (EU)</td><td>Public Barcode Product Metadata Lookups</td><td>European Union (EU)</td></tr>
         </tbody>
     </table>
     
-    <p><strong>International Safeguards:</strong> While your primary kitchen data lives securely inside our dedicated European databases, providers operating from the United States are governed strictly by <strong>Standard Contractual Clauses (SCCs)</strong> approved by the European Commission to ensure a matching metric of international protection.</p>
+    <p><strong>International Safeguards:</strong> Your primary synchronized kitchen data is stored inside our European Union database. Where sub-processors operate from the United States or outside the EEA, transfers are protected by <strong>Standard Contractual Clauses (SCCs)</strong> approved by the European Commission and Data Processing Addendums (DPAs) to ensure an equivalent level of data protection.</p>
 
-    <h2 id="delete-account">5. How to Exercise Your Rights</h2>
-    <p>You maintain ultimate sovereignty over your data, easily modifiable directly inside the App's interface:</p>
+    <h2 id="delete-account">5. Data Retention &amp; How to Exercise Your Rights</h2>
+    <p>We retain your cloud account data only for as long as your account remains active. You have direct control over your data inside the App's Settings:</p>
     <ul>
-        <li><strong>Rectification:</strong> Modify or override inventory values and household tags dynamically within your display view screens.</li>
-        <li><strong>Erasure (The Right to Be Forgotten):</strong> Cloud users can instantly clear all traces of their account via the <strong>"Delete Account"</strong> utility in settings. This permanently deletes all your synchronized data from our cloud servers instantly.</li>
-        <li><strong>Access & Portability:</strong> You can instantly download a machine-readable export of both your local and synchronized data using the <strong>"Export Data"</strong> button within the App's settings. If you experience technical issues, formal requests for your data can also be addressed to <strong>support@fridgebutler.app</strong>, with responses provided within 30 days without charge.</li>
+        <li><strong>Access &amp; Portability:</strong> Both guest and signed-in users can instantly export a machine-readable JSON copy of their data using <strong>"Export my data"</strong> in Settings (including synchronized data and AI usage history). You may also request a copy via <strong>support@fridgebutler.app</strong>, answered free of charge within 30 days.</li>
+        <li><strong>Rectification:</strong> Edit or update your inventory, recipes, meal plans, and preferences directly in the App at any time.</li>
+        <li><strong>Erasure (Right to Be Forgotten):</strong> Signed-in users can permanently delete their account and all associated cloud kitchen data at any time via <strong>"Delete account"</strong> in Settings. Upon account deletion, any historical AI quota records are immediately unlinked from your user ID and anonymized. Guest users can wipe local data via <strong>"Delete local data"</strong> or by uninstalling the App.</li>
+        <li><strong>Objection &amp; Withdrawal of Consent:</strong> You may object to processing based on legitimate interests or withdraw consent for optional features at any time by contacting <strong>support@fridgebutler.app</strong>.</li>
     </ul>
 
     <h2>6. Global Regulations Compliance</h2>
     
-    <h3>A. Users in the EU & UK (GDPR)</h3>
-    <p>You possess access, rectification, portability, and restriction processing rights. High-risk application data incidents will be reported to the national supervisory framework (<strong>ÚOOÚ</strong> within Czechia) alongside impacted subscribers within <strong>72 hours</strong>. You retain legal standing to lodge grievances with regional data safety bureaus.</p>
+    <h3>A. Users in the EU &amp; UK (GDPR)</h3>
+    <p>You hold the rights of access, rectification, erasure, restriction, data portability, objection, and withdrawal of consent. High-risk personal data breaches will be reported to the Czech Data Protection Authority (<strong>ÚOOÚ</strong>) and affected users within <strong>72 hours</strong>. You also have the right to lodge a complaint with your local supervisory authority.</p>
 
     <h3>B. Users in the United States (CCPA/CPRA)</h3>
-    <p>We do not swap, distribute, trade, or monetize your inventory entries for targeted cross-context marketing loops. We strictly acknowledge and accommodate Global Privacy Control (GPC) declarations natively. Residents can assert rights of deletion, verification, and correction directly via contact methods.</p>
+    <p>We do not sell or share your personal information for cross-context behavioral advertising. We honor Global Privacy Control (GPC) signals where applicable. California and other US state residents may exercise rights of access, correction, and deletion directly in the App or by emailing <strong>support@fridgebutler.app</strong>.</p>
 
     <h3>C. Users in Australia (Privacy Act 1988)</h3>
-    <p>Our structures conform with standard Australian Privacy Principles (APPs). Escaped privacy issues or adjustment demands should be directed to our infrastructure monitoring mail address at <strong>support@fridgebutler.app</strong>.</p>
+    <p>We handle personal information in accordance with the Australian Privacy Principles (APPs). Privacy inquiries or complaints may be directed to <strong>support@fridgebutler.app</strong>.</p>
 
-    <h2>7. Children's Privacy (COPPA Compliance)</h2>
-    <p>The application structure does not purposefully capture or retain identifiers from children tracking under the age of 13. If it is discovered that a minor below the threshold of 13 submitted data to our cloud servers without verified parental consent, the logs will be permanently deleted.</p>
+    <h2>7. Children's Privacy</h2>
+    <p>The App is not intended for children under the age of 13 (or the minimum digital consent age in your country without parental consent). We do not knowingly collect personal data from children under 13. If we learn that a child under 13 has submitted personal data to our servers without verified parental consent, we will promptly delete it.</p>
 
     <h2>8. Changes to this Policy</h2>
-    <p>We reserve the right to modify this policy. Significant changes to tracking policies will be announced to cloud subscribers via app alerts or transactional notifications. The current version is always indicated by the effective date at the top of this document.</p>
+    <p>We may update this Privacy Policy as the App evolves or legal requirements change. Material changes will be communicated via an in-app notice or email to registered users. The latest version is always indicated by the Effective Date at the top of this page.</p>
 
     <footer>
         &copy; 2026 Matej Bumbera. All rights reserved.<br>
